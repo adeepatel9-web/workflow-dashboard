@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Workflow Reporting Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
+    h1   { color: #1e293b; }
+    h2   { color: #334155; margin-top: 30px; }
+
+    #summary-cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .card          { background: #fff; border-radius: 10px; padding: 20px 30px; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-align: center; min-width: 120px; }
+    .card-count    { font-size: 2em; font-weight: bold; color: #3b82f6; }
+    .card-label    { text-transform: capitalize; color: #64748b; margin-top: 4px; }
+
+    .filters { display: flex; gap: 12px; margin-bottom: 16px; }
+    select   { padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; }
+
+    table    { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    th       { background: #1e293b; color: #fff; padding: 10px 14px; text-align: left; }
+    td       { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+    tr:hover td { background: #f8fafc; }
+
+    .workload-row { background: #fff; padding: 10px 16px; margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  </style>
+</head>
+<body>
+  <h1>📊 Workflow Reporting Dashboard</h1>
+
+  <h2>Status Summary</h2>
+  <div id="summary-cards"></div>
+
+  <h2>Tasks</h2>
+  <div class="filters">
+    <select id="filter-status">
+      <option value="">All Statuses</option>
+      <option value="pending">Pending</option>
+      <option value="in_progress">In Progress</option>
+      <option value="completed">Completed</option>
+      <option value="blocked">Blocked</option>
+    </select>
+    <select id="filter-assignee">
+      <option value="">All Assignees</option>
+      <option value="alice">Alice</option>
+      <option value="bob">Bob</option>
+      <option value="carol">Carol</option>
+      <option value="dave">Dave</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Title</th><th>Assignee</th><th>Status</th><th>Priority</th><th>Due Date</th></tr>
+    </thead>
+    <tbody id="task-tbody"></tbody>
+  </table>
+
+  <h2>Assignee Workload</h2>
+  <div id="workload"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
